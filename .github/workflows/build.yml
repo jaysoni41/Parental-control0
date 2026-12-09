@@ -10,13 +10,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Unzip app zip if present
+      - name: Unzip
         run: |
-          for z in *.zip; do
-            if [ -f "$z" ]; then unzip -o "$z"; fi
-          done
+          for z in *.zip; do unzip -o "$z"; done
           ls -la
-          test -f www/index.html || (echo "www/index.html नहीं मिली" && exit 1)
+          test -f www/index.html
       - uses: actions/setup-node@v4
         with:
           node-version: 20
